@@ -110,7 +110,6 @@ app.get("/api/students", verifyToken, (req, res) => {
 });
  
 // POST /api/students - protected endpoint
-// POST /api/students - protected endpoint
 app.post("/api/students", verifyToken, (req, res) => {
     const name = (req.body.name || "").trim();
     const course = (req.body.course || "").trim();

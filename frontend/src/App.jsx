@@ -216,10 +216,10 @@ export default function App() {
             <p className="subtitle">Secured with JWT Authentication</p>
             <form onSubmit={handleAuth}>
               <input
-                type="email"
-                placeholder="Email address"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                type="text"
+                placeholder="Username"
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
                 required
               />
               <input

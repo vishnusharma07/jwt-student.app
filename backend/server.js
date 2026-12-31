@@ -110,23 +110,37 @@ app.get("/api/students", verifyToken, (req, res) => {
 });
  
 // POST /api/students - protected endpoint
+// POST /api/students - protected endpoint
 app.post("/api/students", verifyToken, (req, res) => {
-    const { name, course } = req.body;
- 
+    const name = (req.body.name || "").trim();
+    const course = (req.body.course || "").trim();
+
     if (!name || !course) {
         return res.status(400).json({
             message: "Name and course are required"
         });
     }
- 
+
+    const isDuplicate = students.some(
+        (s) =>
+            s.name.trim().toLowerCase() === name.toLowerCase() &&
+            s.course.trim().toLowerCase() === course.toLowerCase()
+    );
+
+    if (isDuplicate) {
+        return res.status(409).json({
+            message: "Duplicate files are not allowed"
+        });
+    }
+
     const newStudent = {
         id: Date.now(),
         name,
         course
     };
- 
+
     students.push(newStudent);
- 
+
     res.status(201).json({
         message: "Student added successfully",
         student: newStudent

@@ -106,7 +106,7 @@ export default function App() {
 
     setLoading(true);
     try {
-      const res = await fetch(`${API}/addStudent`, {
+      const res = await fetch(`${API}/students`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

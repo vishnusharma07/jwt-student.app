@@ -8,7 +8,7 @@ require("dotenv").config();
 const app = express();
  
 app.use(cors({
-    origin: "https://jwt-student-app-vert.vercel.app"
+    origin: "http://localhost:5173"
 }));
 app.use(express.json());
 
@@ -111,35 +111,22 @@ app.get("/api/students", verifyToken, (req, res) => {
  
 // POST /api/students - protected endpoint
 app.post("/api/students", verifyToken, (req, res) => {
-    const name = (req.body.name || "").trim();
-    const course = (req.body.course || "").trim();
-
+    const { name, course } = req.body;
+ 
     if (!name || !course) {
         return res.status(400).json({
             message: "Name and course are required"
         });
     }
-
-    const isDuplicate = students.some(
-        (s) =>
-            s.name.trim().toLowerCase() === name.toLowerCase() &&
-            s.course.trim().toLowerCase() === course.toLowerCase()
-    );
-
-    if (isDuplicate) {
-        return res.status(409).json({
-            message: "Duplicate files are not allowed"
-        });
-    }
-
+ 
     const newStudent = {
         id: Date.now(),
         name,
         course
     };
-
+ 
     students.push(newStudent);
-
+ 
     res.status(201).json({
         message: "Student added successfully",
         student: newStudent
